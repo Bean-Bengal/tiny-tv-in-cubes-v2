@@ -178,15 +178,15 @@
 <script>
 Kit.voxel({
   title: 'Tiny TV v2', by: 'Bean',
-  note: 'TV on a stand with four feet, recessed screen, two knobs on the right side.',
+  note: 'TV on a stand with four small feet, recessed screen, two knobs on the front face.',
   palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a' },
-  mm: 2, spin: true, yaw: 0.5, pitch: 0.4,
+  mm: 2, spin: true, yaw: 0.3, pitch: 0.4,
   build(m) {
-    // feet
-    m.box(-26, 0, -14, 6, 6, 6, 'w');
-    m.box(20, 0, -14, 6, 6, 6, 'w');
-    m.box(-26, 0, 8, 6, 6, 6, 'w');
-    m.box(20, 0, 8, 6, 6, 6, 'w');
+    // feet, tucked in under the slab
+    m.box(-23, 0, -11, 5, 6, 5, 'w');
+    m.box(18, 0, -11, 5, 6, 5, 'w');
+    m.box(-23, 0, 6, 5, 6, 5, 'w');
+    m.box(18, 0, 6, 5, 6, 5, 'w');
     // stand slab
     m.box(-26, 6, -14, 52, 4, 28, 'l');
     // body
@@ -199,19 +199,19 @@ Kit.voxel({
     m.carve.box(-16, 20, 11, 24, 22, 2);
     m.box(-16, 20, 10, 24, 22, 1, 's');
     m.box(-14, 36, 10, 6, 2, 1, 'g');
-    // speaker slots
-    for (let i = 0; i < 5; i++) m.box(15, 20 + i * 2, 12, 6, 1, 1, 'd');
-    // knob panel on the right side (+x)
-    m.box(24, 28, -4, 1, 14, 10, 'd');
-    // knobs: round discs facing +x, built in the y/z plane
-    const knob = (cy, cz) => {
-      for (let dy = -3; dy <= 3; dy++)
-        for (let dz = -3; dz <= 3; dz++)
-          if (dy * dy + dz * dz <= 10) { m.set(25, cy + dy, cz + dz, 'k'); m.set(26, cy + dy, cz + dz, 'k'); }
-      m.set(27, cy + 1, cz, 'r');
+    // speaker slots, lower right of the front
+    for (let i = 0; i < 5; i++) m.box(14, 17 + i * 2, 12, 6, 1, 1, 'd');
+    // knob panel on the front face, right of the screen
+    m.box(13, 27, 12, 9, 15, 1, 'd');
+    // knobs: round discs on the panel, facing +z
+    const knob = (cx, cy) => {
+      for (let dx = -3; dx <= 3; dx++)
+        for (let dy = -3; dy <= 3; dy++)
+          if (dx * dx + dy * dy <= 10) { m.set(cx + dx, cy + dy, 13, 'k'); m.set(cx + dx, cy + dy, 14, 'k'); }
+      m.set(cx + 1, cy + 1, 15, 'r');
     };
-    knob(38, 1);
-    knob(31, 1);
+    knob(17, 38);
+    knob(17, 31);
     // aerial
     m.box(-2, 50, -2, 4, 2, 4, 'k');
     m.line(0, 52, 0, -10, 68, 0, 'k');
