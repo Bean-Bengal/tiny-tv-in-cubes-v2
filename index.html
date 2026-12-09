@@ -177,34 +177,48 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV in Cubes v2', by: 'Bean',
-  note: 'Body 48 x 40 x 24 cubes, bezel 4 cubes, base flush on the floor.',
-  palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a' },
+  title: 'Tiny TV v2', by: 'Bean',
+  note: 'TV on a stand with four feet, recessed screen, two knobs on the right side.',
+  palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a' },
   mm: 2, spin: true, yaw: 0.5, pitch: 0.4,
   build(m) {
-    // wooden base, flush with the floor
-    m.box(-26, 0, -14, 52, 4, 28, 'w');
+    // feet
+    m.box(-26, 0, -14, 6, 6, 6, 'w');
+    m.box(20, 0, -14, 6, 6, 6, 'w');
+    m.box(-26, 0, 8, 6, 6, 6, 'w');
+    m.box(20, 0, 8, 6, 6, 6, 'w');
+    // stand slab
+    m.box(-26, 6, -14, 52, 4, 28, 'l');
     // body
-    m.box(-24, 4, -12, 48, 40, 24, 'b');
-    m.box(-24, 4, -12, 48, 2, 24, 'd');
-    // screen bezel and recessed screen on the front (+z)
-    m.box(-20, 10, 12, 32, 30, 1, 'd');
-    m.box(-16, 14, 12, 24, 22, 1, 's');
-    m.carve.box(-16, 14, 11, 24, 22, 1);
-    m.box(-16, 14, 11, 24, 22, 1, 's');
-    m.box(-14, 30, 12, 6, 2, 1, 'g');
-    // dials on the right side of the front
-    m.cylinder(16, 30, 12, 3, 1, 'k');
-    m.cylinder(16, 20, 12, 3, 1, 'k');
+    m.box(-24, 10, -12, 48, 40, 24, 'b');
+    m.box(-24, 10, -12, 48, 2, 24, 'd');
+    // bezel and recessed screen
+    m.box(-20, 16, 12, 32, 30, 1, 'd');
+    m.carve.box(-16, 20, 12, 24, 22, 1);
+    m.box(-16, 20, 10, 24, 22, 2, 's');
+    m.carve.box(-16, 20, 11, 24, 22, 2);
+    m.box(-16, 20, 10, 24, 22, 1, 's');
+    m.box(-14, 36, 10, 6, 2, 1, 'g');
     // speaker slots
-    for (let i = 0; i < 5; i++) m.box(14, 12 + i * 2, 12, 5, 1, 1, 'd');
+    for (let i = 0; i < 5; i++) m.box(15, 20 + i * 2, 12, 6, 1, 1, 'd');
+    // knob panel on the right side (+x)
+    m.box(24, 28, -4, 1, 14, 10, 'd');
+    // knobs: round discs facing +x, built in the y/z plane
+    const knob = (cy, cz) => {
+      for (let dy = -3; dy <= 3; dy++)
+        for (let dz = -3; dz <= 3; dz++)
+          if (dy * dy + dz * dz <= 10) { m.set(25, cy + dy, cz + dz, 'k'); m.set(26, cy + dy, cz + dz, 'k'); }
+      m.set(27, cy + 1, cz, 'r');
+    };
+    knob(38, 1);
+    knob(31, 1);
     // aerial
-    m.box(-2, 44, -2, 4, 2, 4, 'k');
-    m.line(0, 46, 0, -10, 62, 0, 'k');
-    m.line(0, 46, 0, 10, 62, 0, 'k');
-    m.set(-10, 63, 0, 'r'); m.set(10, 63, 0, 'r');
+    m.box(-2, 50, -2, 4, 2, 4, 'k');
+    m.line(0, 52, 0, -10, 68, 0, 'k');
+    m.line(0, 52, 0, 10, 66, 0, 'k');
+    m.set(-10, 69, 0, 'r'); m.set(10, 67, 0, 'r');
     // dent in the top corner
-    m.carve.sphere(20, 44, 8, 3);
+    m.carve.sphere(20, 50, 8, 3);
   }
 });
 </script>
