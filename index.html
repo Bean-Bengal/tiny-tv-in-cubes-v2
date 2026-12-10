@@ -177,37 +177,37 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV v3', by: 'Bean',
-  note: 'TV on a stand with four small feet, recessed screen, two knobs on the front face.',
+  title: 'Tiny TV v4', by: 'Bean',
+  note: 'TV on a stand with four small feet, shorter back, recessed screen, two knobs on the front face.',
   palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a' },
   mm: 2, spin: true, yaw: 0.3, pitch: 0.4,
   build(m) {
     // feet, tucked in under the slab
-    m.box(-23, 0, -11, 5, 6, 5, 'w');
-    m.box(18, 0, -11, 5, 6, 5, 'w');
-    m.box(-23, 0, 6, 5, 6, 5, 'w');
-    m.box(18, 0, 6, 5, 6, 5, 'w');
+    m.box(-23, 0, -9, 5, 6, 5, 'w');
+    m.box(18, 0, -9, 5, 6, 5, 'w');
+    m.box(-23, 0, 4, 5, 6, 5, 'w');
+    m.box(18, 0, 4, 5, 6, 5, 'w');
     // stand slab
-    m.box(-26, 6, -14, 52, 4, 28, 'l');
-    // body: 48 wide, 40 tall = 1.2 ratio
-    m.box(-24, 10, -12, 48, 40, 24, 'b');
-    m.box(-24, 10, -12, 48, 2, 24, 'd');
+    m.box(-26, 6, -12, 52, 4, 24, 'l');
+    // body: 48 wide, 40 tall, 20 deep (z -10..9)
+    m.box(-24, 10, -10, 48, 40, 20, 'b');
+    m.box(-24, 10, -10, 48, 2, 20, 'd');
     // bezel (4 cubes all round) and recessed screen
-    m.box(-20, 16, 12, 32, 30, 1, 'd');
-    m.carve.box(-16, 20, 12, 24, 22, 1);
-    m.box(-16, 20, 10, 24, 22, 2, 's');
-    m.carve.box(-16, 20, 11, 24, 22, 2);
-    m.box(-16, 20, 10, 24, 22, 1, 's');
-    m.box(-14, 36, 10, 6, 2, 1, 'g');
+    m.box(-20, 16, 10, 32, 30, 1, 'd');
+    m.carve.box(-16, 20, 10, 24, 22, 1);
+    m.box(-16, 20, 8, 24, 22, 2, 's');
+    m.carve.box(-16, 20, 9, 24, 22, 2);
+    m.box(-16, 20, 8, 24, 22, 1, 's');
+    m.box(-14, 36, 8, 6, 2, 1, 'g');
     // speaker slots
-    for (let i = 0; i < 5; i++) m.box(14, 17 + i * 2, 12, 6, 1, 1, 'd');
+    for (let i = 0; i < 5; i++) m.box(14, 17 + i * 2, 10, 6, 1, 1, 'd');
     // knob panel
-    m.box(13, 27, 12, 9, 15, 1, 'd');
+    m.box(13, 27, 10, 9, 15, 1, 'd');
     const knob = (cx, cy) => {
       for (let dx = -3; dx <= 3; dx++)
         for (let dy = -3; dy <= 3; dy++)
-          if (dx * dx + dy * dy <= 10) { m.set(cx + dx, cy + dy, 13, 'k'); m.set(cx + dx, cy + dy, 14, 'k'); }
-      m.set(cx + 1, cy + 1, 15, 'r');
+          if (dx * dx + dy * dy <= 10) { m.set(cx + dx, cy + dy, 11, 'k'); m.set(cx + dx, cy + dy, 12, 'k'); }
+      m.set(cx + 1, cy + 1, 13, 'r');
     };
     knob(17, 38);
     knob(17, 31);
@@ -217,7 +217,7 @@ Kit.voxel({
     m.line(0, 52, 0, 10, 66, 0, 'k');
     m.set(-10, 69, 0, 'r'); m.set(10, 67, 0, 'r');
     // dent in the top corner
-    m.carve.sphere(20, 50, 8, 3);
+    m.carve.sphere(20, 50, 6, 3);
   }
 });
 </script>
