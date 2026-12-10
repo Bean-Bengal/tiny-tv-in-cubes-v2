@@ -177,7 +177,7 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV v2', by: 'Bean',
+  title: 'Tiny TV v3', by: 'Bean',
   note: 'TV on a stand with four small feet, recessed screen, two knobs on the front face.',
   palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a' },
   mm: 2, spin: true, yaw: 0.3, pitch: 0.4,
@@ -189,21 +189,20 @@ Kit.voxel({
     m.box(18, 0, 6, 5, 6, 5, 'w');
     // stand slab
     m.box(-26, 6, -14, 52, 4, 28, 'l');
-    // body
+    // body: 48 wide, 40 tall = 1.2 ratio
     m.box(-24, 10, -12, 48, 40, 24, 'b');
     m.box(-24, 10, -12, 48, 2, 24, 'd');
-    // bezel and recessed screen
+    // bezel (4 cubes all round) and recessed screen
     m.box(-20, 16, 12, 32, 30, 1, 'd');
     m.carve.box(-16, 20, 12, 24, 22, 1);
     m.box(-16, 20, 10, 24, 22, 2, 's');
     m.carve.box(-16, 20, 11, 24, 22, 2);
     m.box(-16, 20, 10, 24, 22, 1, 's');
     m.box(-14, 36, 10, 6, 2, 1, 'g');
-    // speaker slots, lower right of the front
+    // speaker slots
     for (let i = 0; i < 5; i++) m.box(14, 17 + i * 2, 12, 6, 1, 1, 'd');
-    // knob panel on the front face, right of the screen
+    // knob panel
     m.box(13, 27, 12, 9, 15, 1, 'd');
-    // knobs: round discs on the panel, facing +z
     const knob = (cx, cy) => {
       for (let dx = -3; dx <= 3; dx++)
         for (let dy = -3; dy <= 3; dy++)
