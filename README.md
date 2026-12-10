@@ -1,10 +1,11 @@
 # Tiny TV in Cubes v2
 
-Shortened the body and stand depth so the back stops running long (body 20 deep instead of 24), and moved the screen recess, speaker slots and knobs back by 2 so they sit on the new front face.
+Checked cube sizes against the steel rule (body 48 x 40 x 20 cubes = 96 x 80 x 40 mm), made the screen recess a clean 1-cube pocket, set the title to v5 and kept the base flat and joined to the feet, ready for the printer.
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v6** Checked cube sizes against the steel rule (body 48 x 40 x 20 cubes = 96 x 80 x 40 mm), made the screen recess a clean 1-cube pocket, set the title to v5 and kep
 - **v5** Shortened the body and stand depth so the back stops running long (body 20 deep instead of 24), and moved the screen recess, speaker slots and knobs back by 2 s
 - **v4** Measured the TV against the target: body 48 by 40 is 1.2 wide to tall, bezel is 4 cubes on every side, both knobs are the same 7 cube discs with 1 cube margin o
 - **v3** Moved the two knobs from the right side onto the front face, on a small panel right of the screen, and moved the speaker slots below them. Updated the note to m
