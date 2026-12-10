@@ -1,10 +1,11 @@
 # Tiny TV in Cubes v2
 
-Measured the TV against the target: body 48 by 40 is 1.2 wide to tall, bezel is 4 cubes on every side, both knobs are the same 7 cube discs with 1 cube margin on the panel. Cleaned up the screen recess so it is one box with a carve, and retitled it v3.
+Shortened the body and stand depth so the back stops running long (body 20 deep instead of 24), and moved the screen recess, speaker slots and knobs back by 2 so they sit on the new front face.
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v5** Shortened the body and stand depth so the back stops running long (body 20 deep instead of 24), and moved the screen recess, speaker slots and knobs back by 2 s
 - **v4** Measured the TV against the target: body 48 by 40 is 1.2 wide to tall, bezel is 4 cubes on every side, both knobs are the same 7 cube discs with 1 cube margin o
 - **v3** Moved the two knobs from the right side onto the front face, on a small panel right of the screen, and moved the speaker slots below them. Updated the note to m
 - **v2** Rebuilt the two knobs as round discs facing the right side (+x) using a small loop of set() calls instead of upright cylinders, moved the red pointer dot onto t
