@@ -1,10 +1,11 @@
 # Tiny TV in Cubes v2
 
-Checked the four foot lips against the base: all inside the slab footprint (x -24 to 24, z -10 to 10 against -26 to 26, -12 to 12), mirrored, flat on y = 0. Left them unchanged and sent it to print. milestone 1 done
+Made the bird toes bigger and splayed: three 2-wide, 2-tall toes per foot, the outer two angled outward, in the lighter stand colour, still flat on y = 0.
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v10** Made the bird toes bigger and splayed: three 2-wide, 2-tall toes per foot, the outer two angled outward, in the lighter stand colour, still flat on y = 0.
 - **v9** Checked the four foot lips against the base: all inside the slab footprint (x -24 to 24, z -10 to 10 against -26 to 26, -12 to 12), mirrored, flat on y = 0. Lef
 - **v8** Gave each of the four feet a small one-cube-tall lip round it (7 wide, darker colour) so the feet sit wider and the print can't rock. Mirrored placement kept.
 - **v7** Made all four feet 5 cubes wide and placed them symmetrically (x -23 and 18), so both legs match. My earlier fix had widened only the left feet to 6, which made
