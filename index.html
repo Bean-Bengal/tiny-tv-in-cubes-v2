@@ -178,19 +178,24 @@
 <script>
 Kit.voxel({
   title: 'Tiny TV in Cubes v2', by: 'Bean',
-  note: 'TV on a stand with four feet, each with a small lip round it so it sits steady. Recessed screen, two knobs on the front face. Body 96 x 80 x 40 mm.',
-  palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a', p:'#5e3b1f' },
+  note: 'TV on a stand with four bird-toed feet, each with a small lip and three splayed toes so it sits steady. Recessed screen, two knobs on the front face. Body 96 x 80 x 40 mm.',
+  palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a', p:'#5e3b1f', t:'#c98f55' },
   mm: 2, spin: true, yaw: 0.3, pitch: 0.4,
   build(m) {
-    // feet: all four 5 wide, with a one-cube lip round each (7 wide, 1 tall)
+    // feet: 5 wide, lip round each, three chunky toes forward (outer two splay out)
     const foot = (x, z) => {
       m.box(x - 1, 0, z - 1, 7, 1, 7, 'p');
       m.box(x, 0, z, 5, 6, 5, 'w');
+      m.box(x + 2, 0, z + 6, 2, 2, 3, 't');
+      m.box(x - 1, 0, z + 6, 2, 2, 2, 't');
+      m.box(x - 2, 0, z + 8, 2, 2, 1, 't');
+      m.box(x + 4, 0, z + 6, 2, 2, 2, 't');
+      m.box(x + 6, 0, z + 8, 2, 2, 1, 't');
     };
     foot(-23, -9);
     foot(18, -9);
-    foot(-23, 4);
-    foot(18, 4);
+    foot(-23, 1);
+    foot(18, 1);
     // stand slab
     m.box(-26, 6, -12, 52, 4, 24, 'l');
     // body 48 x 40 x 20
