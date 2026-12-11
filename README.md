@@ -1,10 +1,11 @@
 # Tiny TV in Cubes v2
 
-Gave each of the four feet a small one-cube-tall lip round it (7 wide, darker colour) so the feet sit wider and the print can't rock. Mirrored placement kept.
+Checked the four foot lips against the base: all inside the slab footprint (x -24 to 24, z -10 to 10 against -26 to 26, -12 to 12), mirrored, flat on y = 0. Left them unchanged and sent it to print. milestone 1 done
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v9** Checked the four foot lips against the base: all inside the slab footprint (x -24 to 24, z -10 to 10 against -26 to 26, -12 to 12), mirrored, flat on y = 0. Lef
 - **v8** Gave each of the four feet a small one-cube-tall lip round it (7 wide, darker colour) so the feet sit wider and the print can't rock. Mirrored placement kept.
 - **v7** Made all four feet 5 cubes wide and placed them symmetrically (x -23 and 18), so both legs match. My earlier fix had widened only the left feet to 6, which made
 - **v6** Checked cube sizes against the steel rule (body 48 x 40 x 20 cubes = 96 x 80 x 40 mm), made the screen recess a clean 1-cube pocket, set the title to v5 and kep
