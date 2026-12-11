@@ -1,10 +1,11 @@
 # Tiny TV in Cubes v2
 
-Made all four feet 5 cubes wide and placed them symmetrically (x -23 and 18), so both legs match. My earlier fix had widened only the left feet to 6, which made them different from the right ones in the model.
+Gave each of the four feet a small one-cube-tall lip round it (7 wide, darker colour) so the feet sit wider and the print can't rock. Mirrored placement kept.
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v8** Gave each of the four feet a small one-cube-tall lip round it (7 wide, darker colour) so the feet sit wider and the print can't rock. Mirrored placement kept.
 - **v7** Made all four feet 5 cubes wide and placed them symmetrically (x -23 and 18), so both legs match. My earlier fix had widened only the left feet to 6, which made
 - **v6** Checked cube sizes against the steel rule (body 48 x 40 x 20 cubes = 96 x 80 x 40 mm), made the screen recess a clean 1-cube pocket, set the title to v5 and kep
 - **v5** Shortened the body and stand depth so the back stops running long (body 20 deep instead of 24), and moved the screen recess, speaker slots and knobs back by 2 s
