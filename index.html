@@ -178,26 +178,29 @@
 <script>
 Kit.voxel({
   title: 'Cat Sitting in Cubes v2', by: 'Bean',
-  note: 'A cat sitting upright, facing front. Neck cut shorter than v1, full belly, tail curled round the front. Flat base so it stands.',
+  note: 'A cat sitting upright, facing front. Low heavy body, fat haunches, two front legs with paws, tail curled round the front. Flat base so it stands.',
   palette: { f:'#d9a05b', k:'#2a2622', c:'#f1e2c4', p:'#e48f8f', g:'#7fae5a', b:'#4a3c2e', d:'#b57a3c' },
   mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
   build(m) {
     // base plate
     m.box(-18, 0, -22, 36, 2, 46, 'b');
-    // body with full belly, sitting on the base
-    m.ellipsoid(0, 15, -3, 9, 13, 10, 'f');
-    m.box(-6, 2, -8, 12, 4, 10, 'f');
-    // haunches
-    m.ellipsoid(-8, 8, -5, 5, 6, 8, 'f');
-    m.ellipsoid(8, 8, -5, 5, 6, 8, 'f');
+    // body: low and wide, weight near the base
+    m.ellipsoid(0, 12, -3, 10, 11, 10, 'f');
+    m.box(-8, 2, -9, 16, 5, 12, 'f');
+    // haunches, fat and low
+    m.ellipsoid(-9, 7, -4, 6, 6, 8, 'f');
+    m.ellipsoid(9, 7, -4, 6, 6, 8, 'f');
+    // hind feet poking forward
+    m.box(-13, 2, 3, 5, 2, 4, 'c');
+    m.box(8, 2, 3, 5, 2, 4, 'c');
     // chest and belly patch
     m.ellipsoid(0, 14, 5, 6, 9, 4, 'c');
-    // front legs
+    // front legs: two columns with a gap between (x -2 to 2 left empty)
     m.box(-6, 2, 6, 4, 16, 4, 'f');
     m.box(2, 2, 6, 4, 16, 4, 'f');
-    m.box(-6, 2, 10, 4, 2, 3, 'c');
-    m.box(2, 2, 10, 4, 2, 3, 'c');
-    // head, bigger, sitting low on the shoulders (short neck)
+    m.box(-7, 2, 9, 5, 2, 5, 'c');
+    m.box(2, 2, 9, 5, 2, 5, 'c');
+    // head
     m.ellipsoid(0, 31, 4, 11, 9, 9, 'f');
     // muzzle
     m.ellipsoid(0, 27, 12, 4, 3, 3, 'c');
@@ -210,8 +213,8 @@ Kit.voxel({
     m.cone(7, 38, 3, 4, 7, 'f');
     m.cone(-7, 38, 5, 2, 5, 'p');
     m.cone(7, 38, 5, 2, 5, 'p');
-    // tail curled round from the back to the front on the right
-    const pts = [[10,4,-16],[13,4,-10],[15,4,-4],[15,4,2],[14,4,8],[11,4,13],[8,4,16],[5,4,17]];
+    // tail
+    const pts = [[12,4,-16],[15,4,-10],[16,4,-4],[16,4,2],[15,4,8],[12,4,13],[9,4,16],[6,4,17]];
     for (const [x, y, z] of pts) m.sphere(x, y, z, 2.5, 'd');
     m.sphere(3, 4, 17, 2.5, 'c');
     // stripes
