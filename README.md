@@ -1,10 +1,11 @@
 # Cat Sitting in Cubes v2
 
-Enlarged the head, moved eyes, nose and muzzle out to the head surface, lifted and thickened the tail with a cream tip, widened the base, lowered the body onto the base.
+Lowered the body, fattened the haunches, added hind feet and paws on the front legs, and removed the carve.box call that hung the build (the gap between the front legs is already there from the two separate columns).
 
 **Open it:** https://bean-bengal.github.io/tiny-tv-in-cubes-v2/
 
 ## Versions
+- **v12** Lowered the body, fattened the haunches, added hind feet and paws on the front legs, and removed the carve.box call that hung the build (the gap between the fro (broke when run: when it ran, it got stuck in a loop that never ends; fixed)
 - **v11** Enlarged the head, moved eyes, nose and muzzle out to the head surface, lifted and thickened the tail with a cream tip, widened the base, lowered the body onto 
 - **v10** Made the bird toes bigger and splayed: three 2-wide, 2-tall toes per foot, the outer two angled outward, in the lighter stand colour, still flat on y = 0.
 - **v9** Checked the four foot lips against the base: all inside the slab footprint (x -24 to 24, z -10 to 10 against -26 to 26, -12 to 12), mirrored, flat on y = 0. Lef
