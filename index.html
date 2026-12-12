@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiny TV in Cubes</title></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cat Sitting in Cubes v2</title></head>
 <body>
 <script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script>
 <script data-kit-in="voxel">
@@ -177,55 +177,45 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV in Cubes v2', by: 'Bean',
-  note: 'TV on a stand with four bird-toed feet, each with a small lip and three splayed toes so it sits steady. Recessed screen, two knobs on the front face. Body 96 x 80 x 40 mm.',
-  palette: { w:'#8a5a33', b:'#d8d2c4', d:'#a9a393', s:'#1d2a2e', g:'#3c5a55', k:'#2a2622', r:'#c8443a', l:'#a8744a', p:'#5e3b1f', t:'#c98f55' },
-  mm: 2, spin: true, yaw: 0.3, pitch: 0.4,
+  title: 'Cat Sitting in Cubes v2', by: 'Bean',
+  note: 'A cat sitting upright, facing front. Neck cut shorter than v1, full belly, tail curled round the front. Flat base so it stands.',
+  palette: { f:'#d9a05b', k:'#2a2622', c:'#f1e2c4', p:'#e48f8f', g:'#7fae5a', b:'#4a3c2e', d:'#b57a3c' },
+  mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
   build(m) {
-    // feet: 5 wide, lip round each, three chunky toes forward (outer two splay out)
-    const foot = (x, z) => {
-      m.box(x - 1, 0, z - 1, 7, 1, 7, 'p');
-      m.box(x, 0, z, 5, 6, 5, 'w');
-      m.box(x + 2, 0, z + 6, 2, 2, 3, 't');
-      m.box(x - 1, 0, z + 6, 2, 2, 2, 't');
-      m.box(x - 2, 0, z + 8, 2, 2, 1, 't');
-      m.box(x + 4, 0, z + 6, 2, 2, 2, 't');
-      m.box(x + 6, 0, z + 8, 2, 2, 1, 't');
-    };
-    foot(-23, -9);
-    foot(18, -9);
-    foot(-23, 1);
-    foot(18, 1);
-    // stand slab
-    m.box(-26, 6, -12, 52, 4, 24, 'l');
-    // body 48 x 40 x 20
-    m.box(-24, 10, -10, 48, 40, 20, 'b');
-    m.box(-24, 10, -10, 48, 2, 20, 'd');
-    // bezel
-    m.box(-20, 16, 10, 32, 30, 1, 'd');
-    // screen pocket, one cube deep
-    m.carve.box(-16, 20, 10, 24, 22, 1);
-    m.box(-16, 20, 9, 24, 22, 1, 's');
-    m.box(-14, 36, 9, 6, 2, 1, 'g');
-    // speaker slots
-    for (let i = 0; i < 5; i++) m.box(14, 17 + i * 2, 10, 6, 1, 1, 'd');
-    // knob panel
-    m.box(13, 27, 10, 9, 15, 1, 'd');
-    const knob = (cx, cy) => {
-      for (let dx = -3; dx <= 3; dx++)
-        for (let dy = -3; dy <= 3; dy++)
-          if (dx * dx + dy * dy <= 10) { m.set(cx + dx, cy + dy, 11, 'k'); m.set(cx + dx, cy + dy, 12, 'k'); }
-      m.set(cx + 1, cy + 1, 13, 'r');
-    };
-    knob(17, 38);
-    knob(17, 31);
-    // aerial
-    m.box(-2, 50, -2, 4, 2, 4, 'k');
-    m.line(0, 52, 0, -10, 68, 0, 'k');
-    m.line(0, 52, 0, 10, 66, 0, 'k');
-    m.set(-10, 69, 0, 'r'); m.set(10, 67, 0, 'r');
-    // dent in the top corner
-    m.carve.sphere(20, 50, 6, 3);
+    // base plate
+    m.box(-18, 0, -22, 36, 2, 46, 'b');
+    // body with full belly, sitting on the base
+    m.ellipsoid(0, 15, -3, 9, 13, 10, 'f');
+    m.box(-6, 2, -8, 12, 4, 10, 'f');
+    // haunches
+    m.ellipsoid(-8, 8, -5, 5, 6, 8, 'f');
+    m.ellipsoid(8, 8, -5, 5, 6, 8, 'f');
+    // chest and belly patch
+    m.ellipsoid(0, 14, 5, 6, 9, 4, 'c');
+    // front legs
+    m.box(-6, 2, 6, 4, 16, 4, 'f');
+    m.box(2, 2, 6, 4, 16, 4, 'f');
+    m.box(-6, 2, 10, 4, 2, 3, 'c');
+    m.box(2, 2, 10, 4, 2, 3, 'c');
+    // head, bigger, sitting low on the shoulders (short neck)
+    m.ellipsoid(0, 31, 4, 11, 9, 9, 'f');
+    // muzzle
+    m.ellipsoid(0, 27, 12, 4, 3, 3, 'c');
+    m.box(-1, 28, 15, 3, 1, 1, 'p');
+    // eyes
+    m.box(-7, 32, 12, 3, 3, 2, 'g'); m.box(4, 32, 12, 3, 3, 2, 'g');
+    m.box(-6, 32, 14, 1, 3, 1, 'k'); m.box(5, 32, 14, 1, 3, 1, 'k');
+    // ears
+    m.cone(-7, 38, 3, 4, 7, 'f');
+    m.cone(7, 38, 3, 4, 7, 'f');
+    m.cone(-7, 38, 5, 2, 5, 'p');
+    m.cone(7, 38, 5, 2, 5, 'p');
+    // tail curled round from the back to the front on the right
+    const pts = [[10,4,-16],[13,4,-10],[15,4,-4],[15,4,2],[14,4,8],[11,4,13],[8,4,16],[5,4,17]];
+    for (const [x, y, z] of pts) m.sphere(x, y, z, 2.5, 'd');
+    m.sphere(3, 4, 17, 2.5, 'c');
+    // stripes
+    m.paint((x, y, z, c) => (c === 'f' && y > 6 && (x + 2 * z + y) % 7 === 0) ? 'd' : null);
   }
 });
 </script>
